@@ -4,30 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Запасы</title>
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+    >
+    <link rel="stylesheet" href="stock-form.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="./stock-form.css">
     <script type="module" src="./script.js"></script>
 </head>
 <body>
     <div class="layout">
         <aside class="sidebar">
             <div class="sidebar__brand">
-                <strong>Запасы</strong>
-                <small>Домашний учёт</small>
+                <span class="sidebar__logo">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z"></path>
+                        <path d="M3 7L12 12L21 7M12 12V22M7.5 4.5L16.5 9.5"></path>
+                    </svg>
+                </span>
+
+                <div class="sidebar__brand-text">
+                    <strong>Запасы</strong>
+                    <small>Домашний учёт</small>
+                </div>
             </div>
-        
+
+
 
             <p class="sidebar__label">Меню</p>
 
             <nav class="sidebar__nav" aria-label="Основное меню">
-                <a href="./index.html" aria-current="page">Мои запасы</a>
+                <a href="./index.html" aria-current="page">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3L21 8V18L12 23L3 18V8L12 3Z"></path>
+                        <path d="M3 8L12 13L21 8M12 13V23M7.5 5.5L16.5 10.5"></path>
+                    </svg>
+                    <span>Мои запасы</span>
+                </a>
+
             </nav>
             <div class="sidebar__note">
-                <strong>Всё под контролем</strong>
-                <p>Проверяйте сроки регулярно</p>
+                <span class="sidebar__note-icon">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 7V12L15 14"></path>
+                    </svg>
+                </span>
+
+                <div>
+                    <strong>Всё под контролем</strong>
+                    <p>Проверяйте сроки регулярно</p>
+                </div>
             </div>
         </aside>
-    
+
 
     <main class="page">
         <header class="page-header">
@@ -39,41 +69,144 @@
                 </p>
             </div>
 
-            <button id="stock-add" class="add-button" type="button">
-                <span>+ Добавить продукт</span>
+            <button class="add-button" id="stock-add" type="button">
+                <span aria-hidden="true">+</span> Добавить продукт
             </button>
         </header>
         <p id="stock-status" role="status"></p>
-        <div class="stock-load-error">
-            <p id="stock-page-error" class="stock-error" role="alert"></p>
-            <button id="stock-retry" class="add-button" type="button" hidden>Повторить загрузку</button>
+
+        <div class="page-error">
+            <p id="stock-page-error" role="alert"></p>
+
+            <button class="add-button" id="stock-retry" type="button" hidden>
+                Повторить загрузку
+            </button>
         </div>
+
         <section class="stats" aria-label="Статистика продуктов">
-            <div class="stat-card">
-                <p class="stat-card__label">Всего продуктов</p>
-                <strong class="stat-card__value" data-stat="total">—</strong>
+            <div class="stat-card stat-card--with-icon">
+                <span class="stat-card__icon">
+                    <svg width="21" height="21" viewBox="0 0 21 21"
+                        fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path
+                            d = "M4.375 7H16.625V17.5H4.375V7M7 7V4.375C7 2.4433 8.5683 0.875 10.5 0.875C12.4317 0.875 14 2.4433 14 4.375V7"
+                            stroke = "currentColor"
+                            stroke-width = "1.575"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                            d = "M7.875 11.375H13.125"
+                            stroke="currentColor"
+                            stroke-width="1.575"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                </span>
+                <div>
+                    <p class="stat-card__label">Всего продуктов</p>
+                    <strong class="stat-card__value" data-stat="total">—</strong>
+                </div>
             </div>
 
-            <div class="stat-card">
-                <p class="stat-card__label">Годны</p>
-                <strong class="stat-card__value" data-stat="fresh">—</strong>
+            <div class="stat-card stat-card--with-icon">
+                <span class="stat-card__icon stat-card__icon--good">
+                    <svg width="21" height="21" viewBox="0 0 21 21"
+                        fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path
+                            d="M2.625 10.5C2.625 14.8463 6.15367 18.375 10.5 18.375C14.8463 18.375 18.375 14.8463 18.375 10.5C18.375 6.15367 14.8463 2.625 10.5 2.625C6.15367 2.625 2.625 6.15367 2.625 10.5V10.5"
+                            stroke="currentColor"
+                            stroke-width="1.575"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                        d="M7 10.5L9.1875 12.6875L14.4375 7.875"
+                        stroke="currentColor"
+                        stroke-width="1.575"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                         />
+                    </svg>
+                </span>
+
+                <div>
+                    <p class="stat-card__label">Годны</p>
+                    <strong class="stat-card__value" data-stat="fresh">—</strong>
+                </div>
             </div>
 
-            <div class="stat-card">
-                <p class="stat-card__label">Скоро истекает</p>
-                <strong class="stat-card__value" data-stat="expiring_soon">—</strong>
+            <div class="stat-card stat-card--with-icon">
+                 <span class="stat-card__icon stat-card__icon--soon">
+                    <svg width="21" height="21" viewBox="0 0 21 21"
+                        fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path
+                        d="M2.625 10.5C2.625 14.8463 6.15367 18.375 10.5 18.375C14.8463 18.375 18.375 14.8463 18.375 10.5C18.375 6.15367 14.8463 2.625 10.5 2.625C6.15367 2.625 2.625 6.15367 2.625 10.5V10.5"
+                        stroke="currentColor"
+                        stroke-width="1.575"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        />
+                        <path
+                        d="M10.5 6.125V10.5L13.5625 12.25"
+                        stroke="currentColor"
+                        stroke-width="1.575"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        />
+                    </svg>
+                </span>
+
+                <div>
+                    <p class="stat-card__label">Скоро истекает</p>
+                    <strong class="stat-card__value" data-stat="expiring_soon">—</strong>
+                </div>
             </div>
 
-            <div class="stat-card">
-                <p class="stat-card__label">Просрочено</p>
-                <strong class="stat-card__value" data-stat="expired">—</strong>
+            <div class="stat-card stat-card--with-icon">
+                <span class="stat-card__icon stat-card__icon--expired">
+                    <svg width="21" height="21" viewBox="0 0 21 21"
+                        fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path
+                            d="M8.92504 3.5875L2.45004 14.875C2.13982 15.4121 2.13711 16.0733 2.44292 16.613C2.74872 17.1527 3.31734 17.4901 3.93754 17.5H17.0625C17.6827 17.4901 18.2514 17.1527 18.5572 16.613C18.863 16.0733 18.8603 15.4121 18.55 14.875L12.075 3.5875C11.7826 2.98377 11.1709 2.60031 10.5 2.60031C9.82922 2.60031 9.21744 2.98377 8.92504 3.5875V3.5875"
+                            stroke="currentColor"
+                            stroke-width="1.575"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                            d="M10.5 7.875V11.375M10.5 14.875H10.5088"
+                            stroke="currentColor"
+                            stroke-width="1.575"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </span>
+
+                <div>
+                    <p class="stat-card__label">Просрочено</p>
+                    <strong class="stat-card__value" data-stat="expired">—</strong>
+                </div>
             </div>
-            <div class="stat-card">
-                <p class="stat-card__label">Срок не указан</p>
-                <strong class="stat-card__value" data-stat="no_date">—</strong>
+            <div class="stat-card stat-card--with-icon">
+                <span class="stat-card__icon" aria-hidden="true">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 7V13M12 16V17"></path>
+                    </svg>
+                </span>
+                <div>
+                    <p class="stat-card__label">Срок не указан</p>
+                    <strong class="stat-card__value" data-stat="no_date">—</strong>
+                </div>
             </div>
         </section>
-        
+
         <section class="products" aria-labelledby="products-title">
             <div class="products__header">
                 <h2 id="products-title">
@@ -81,148 +214,351 @@
                     <span class="products__count">Загрузка…</span>
                 </h2>
 
-                <div class="products__tools">
-                    <input
-                        class="products__search"
-                        type="search"
-                        placeholder="Найти продукт..."
-                        aria-label="Поиск продуктов"
-                    >
 
-                    <select
-                        class="products__filter"
-                        aria-label="Фильтр по сроку годности"
+
+                <div class="products__tools">
+                    <div class="products__control">
+                        <svg class="products__control-icon"
+                            width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" aria-hidden="true">
+                            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                            <path d="M16 16L21 21"></path>
+                        </svg>
+
+                        <input
+                            class="products__search"
+                            type="search"
+                            placeholder="Найти продукт..."
+                            aria-label="Поиск продуктов"
+                        >
+                    </div>
+
+                    <div class="products__control">
+                        <svg class="products__control-icon"
+                            width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" aria-hidden="true">
+                            <path d="M3 6H21M6 12H18M10 18H14"></path>
+                        </svg>
+
+                        <select class="products__filter" aria-label="Фильтр по сроку годности">
+                            <option value="all">Все статусы</option>
+                            <option value="fresh">Годен</option>
+                            <option value="expiring_soon">Скоро истекает</option>
+                            <option value="expired">Просрочено</option>
+                            <option value="no_date">Срок не указан</option>
+                        </select>
+                    </div>
+
+                    <button
+                        class="products__filters-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="extra-filters"
                     >
-                        <option value="all">Все статусы</option>
-                        <option value="fresh">Годен</option>
-                        <option value="expiring_soon">Скоро истекает</option>
-                        <option value="expired">Просрочено</option>
-                        <option value="no_date">Срок не указан</option>   
-                    </select>
-                    <select class="products__sort" aria-label="Сортировка продуктов">
+                        Фильтры
+                        <svg width="14" height="14" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M6 9L12 15L18 9"></path>
+                        </svg>
+                    </button>
+
+                    <div class="products__view" role="group" aria-label="Вид списка">
+                    <button type="button" data-view="cards" aria-pressed="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                        Карточки
+                    </button>
+                    <button type="button" data-view="table" aria-pressed="false">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                            <path d="M3 9H21M9 9V21M15 9V21"></path>
+                        </svg>
+                        Таблица
+                    </button>
+                </div>
+                </div>
+            </div>
+
+            <div class="products__extra-tools" id="extra-filters" hidden>
+                <select class="products__sort" aria-label="Сортировка продуктов">
                         <option value="name">По названию</option>
                         <option value="expiry">По сроку годности</option>
                     </select>
                     <select class="products__order" aria-label="Направление сортировки"><option value="asc">По возрастанию</option><option value="desc">По убыванию</option></select>
-                    <select class="products__location" aria-label="Место хранения"><option value="all">Все места хранения</option></select>
-                    <select class="products__category" aria-label="Категория продуктов"><option value="all">Все категории</option></select>
+                    <select class="products__location" aria-label="Место хранения">
+                        <option value="all">Все места хранения</option>
+                    </select>
+                    <select class="products__category" aria-label="Категория продуктов">
+                        <option value="all">Все категории</option>
+                    </select>
+            </div>
+
+            <div id="stock-loading" class="products-loading" role="status" hidden>
+                <p class="products-loading__text">Загружаем продукты…</p>
+
+                <div class="products-loading__grid" aria-hidden="true">
+                    <div class="skeleton-card">
+                        <span class="skeleton skeleton--icon"></span>
+                        <span class="skeleton skeleton--title"></span>
+                        <span class="skeleton skeleton--line"></span>
+                        <span class="skeleton skeleton--line"></span>
+                        <span class="skeleton skeleton--badge"></span>
+                    </div>
+
+                    <div class="skeleton-card">
+                        <span class="skeleton skeleton--icon"></span>
+                        <span class="skeleton skeleton--title"></span>
+                        <span class="skeleton skeleton--line"></span>
+                        <span class="skeleton skeleton--line"></span>
+                        <span class="skeleton skeleton--badge"></span>
+                    </div>
+
+                    <div class="skeleton-card">
+                        <span class="skeleton skeleton--icon"></span>
+                        <span class="skeleton skeleton--title"></span>
+                        <span class="skeleton skeleton--line"></span>
+                        <span class="skeleton skeleton--line"></span>
+                        <span class="skeleton skeleton--badge"></span>
+                    </div>
                 </div>
             </div>
 
-            <p id="stock-loading" role="status">Загрузка запасов…</p>
-            <div class="products__list" aria-busy="true"></div>
+            <div class="products__list"></div>
+
+            <div class="products__table-wrap" hidden>
+                <table class="products__table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Наименование</th>
+                            <th scope="col">Количество</th>
+                            <th scope="col">Место хранения</th>
+                            <th scope="col">Срок годности</th>
+                            <th scope="col">Статус</th>
+                            <th scope="col">Действия</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="products-table-body"></tbody>
+                </table>
+            </div>
+
             <div class="products__empty" id="empty-stock" hidden>
-                <h3>Пока пусто</h3>
-                <p>Добавь первый продукт, чтобы отслеживать его срок годности.</p>
-                <button class="add-button" type="button">Добавить продукт</button>
+                <div class="empty-state">
+                    <span class="empty-state__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <use href="./icons.svg#package"></use>
+                        </svg>
+                    </span>
+
+                    <h3>Здесь пока нет продуктов</h3>
+
+                    <p>
+                        Добавь свой первый продукт, чтобы начать следить
+                        за домашними запасами ♡
+                    </p>
+
+                    <button class="add-button" id="stock-add-empty" type="button">
+                        <span aria-hidden="true">+</span> Добавить продукт
+                    </button>
+                </div>
             </div>
 
             <div class="products__empty" id="empty-search" hidden>
-                <h3>Ничего не найдено</h3>
-                <p>Измени запрос или выбери статус.</p>
+                <div class="empty-state">
+                    <span class="empty-state__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                            <path d="M16 16L21 21"></path>
+                        </svg>
+                    </span>
+
+                    <h3>Ничего не найдено</h3>
+
+                    <p>
+                        Попробуйте изменить поисковый запрос
+                        или сбросить фильтры.
+                    </p>
+
+                    <button class="add-button" id="reset-filters" type="button">
+                        Сбросить фильтры
+                    </button>
+                </div>
             </div>
         </section>
     </main>
     </div>
+    <template id="product-template">
+        <article class="product-card">
+            <div>
+                <h3></h3>
+                <p class="product-card__quantity"></p>
+            </div>
 
-  <dialog id="stock-panel" class="stock-panel" aria-labelledby="stock-title"
-    aria-describedby="stock-description">
-    <header class="stock-header">
-      <h2 id="stock-title">Добавить продукт</h2>
-      <p id="stock-description">Заполни информацию о новом продукте <span aria-hidden="true">♡</span></p>
-      <button id="stock-close" class="stock-close" type="button"
-        aria-label="Закрыть форму">×</button>
-    </header>
+            <p class="product-card__location"></p>
 
-    <form id="stock-form" class="stock-form" novalidate>
-      <div class="stock-field">
-        <label for="stock-field-name">Наименование продукта <span class="stock-required" aria-hidden="true">*</span></label>
-        <input id="stock-field-name" name="name" maxlength="255" required autofocus placeholder="Например, творог"
-          aria-describedby="error-name">
-        <span id="error-name" class="stock-error"></span>
-      </div>
+            <p class="product-card__date">
+                <time></time>
+            </p>
 
-      <div class="stock-row">
-        <div class="stock-field">
-        <label for="stock-field-quantity">Количество <span class="stock-required" aria-hidden="true">*</span></label>
-        <input id="stock-field-quantity" name="quantity" type="number" inputmode="decimal" step="0.01" min="0.01" max="99999999.99" placeholder="0" required
-            aria-describedby="error-quantity">
-          <span id="error-quantity" class="stock-error"></span>
-      </div>
+            <div class="product-card__footer">
+                <span class="product-card__status"></span>
 
-        <div class="stock-field">
-        <label for="stock-field-unit">Единица измерения</label>
-        <select id="stock-field-unit" name="unit" aria-describedby="error-unit">
-            <option value="шт">шт.</option>
-            <option value="кг">кг</option>
-            <option value="г">г</option>
-            <option value="л">л</option>
-            <option value="мл">мл</option>
-            <option value="уп">уп</option>
-          </select>
-          <span id="error-unit" class="stock-error"></span>
-      </div>
-      </div>
+                <div class="product-card__actions">
+                    <button type="button" class="product-card__edit">
+                        Редактировать
+                    </button>
+                    <button type="button" class="product-card__delete">
+                        Удалить
+                    </button>
+                </div>
+            </div>
+        </article>
+    </template>
 
-      <div class="stock-field">
-        <label for="stock-field-category_id">Категория</label>
-        <select id="stock-field-category_id" name="category_id" aria-describedby="error-category_id"><option value="">Без категории</option></select>
-        <span id="error-category_id" class="stock-error"></span>
-      </div>
+    <dialog id="stock-panel" class="stock-panel"
+        aria-labelledby="stock-title"
+        aria-describedby="stock-description">
 
-      <div class="stock-field">
-        <label for="stock-field-storage_location_id">Место хранения</label>
-        <select id="stock-field-storage_location_id" name="storage_location_id" aria-describedby="error-storage_location_id"><option value="">Без места хранения</option></select>
-        <span id="error-storage_location_id" class="stock-error"></span>
-      </div>
+        <header class="stock-header">
+            <h2 id="stock-title">Добавить продукт</h2>
+            <p id="stock-description">
+                Заполни информацию о новом продукте ♡
+            </p>
+            <button id="stock-close" class="stock-close"
+                type="button" aria-label="Закрыть форму">×</button>
+        </header>
 
-      <div class="stock-row">
-        <div class="stock-field">
-        <label for="stock-field-purchase_date">Дата приобретения</label>
-        <input id="stock-field-purchase_date" name="purchase_date" type="date"
-            aria-describedby="error-purchase_date">
-          <span id="error-purchase_date" class="stock-error"></span>
-      </div>
+        <form id="stock-form" class="stock-form" novalidate>
+            <div class="stock-field">
+                <label for="stock-field-name">
+                    Наименование продукта
+                    <span class="stock-required" aria-hidden="true">*</span>
+                </label>
+                <input id="stock-field-name" name="name"
+                    maxlength="255" required autofocus placeholder="Например, творог"
+                    aria-describedby="error-name">
+                <span id="error-name" class="stock-error"></span>
+            </div>
 
-        <div class="stock-field">
-        <label for="stock-field-expiry_date">Срок годности</label>
-        <input id="stock-field-expiry_date" name="expiry_date" type="date"
-            aria-describedby="error-expiry_date">
-          <span id="error-expiry_date" class="stock-error"></span>
-      </div>
-      </div>
+            <div class="stock-row">
+                <div class="stock-field">
+                    <label for="stock-field-quantity">
+                        Количество
+                        <span class="stock-required" aria-hidden="true">*</span>
+                    </label>
+                    <input id="stock-field-quantity" name="quantity"
+                        type="number" inputmode="decimal"
+                        min="0.01" max="99999999.99" step="0.01"
+                        placeholder="0" required
+                        aria-describedby="error-quantity">
+                    <span id="error-quantity" class="stock-error"></span>
+                </div>
 
-      <div class="stock-field">
-        <label for="stock-field-comment">Комментарий</label>
-        <textarea id="stock-field-comment" name="comment" rows="2" placeholder="Дополнительная информация о продукте"
-          aria-describedby="error-comment"></textarea>
-        <span id="error-comment" class="stock-error"></span>
-      </div>
+                <div class="stock-field">
+                    <label for="stock-field-unit">Единица измерения</label>
+                    <select id="stock-field-unit" name="unit"
+                        aria-describedby="error-unit">
+                        <option value="шт">шт.</option>
+                        <option value="кг">кг</option>
+                        <option value="г">г</option>
+                        <option value="л">л</option>
+                        <option value="мл">мл</option>
+                        <option value="уп">уп.</option>
+                    </select>
+                    <span id="error-unit" class="stock-error"></span>
+                </div>
+            </div>
 
-      <p id="stock-form-error" class="stock-error" role="alert"></p>
+            <div class="stock-field">
+                <label for="stock-field-category_id">Категория</label>
+                <select id="stock-field-category_id" name="category_id"
+                    aria-describedby="error-category_id">
+                    <option value="">Выберите категорию</option>
+                </select>
+                <span id="error-category_id" class="stock-error"></span>
+            </div>
 
-      <footer class="stock-actions">
-        <button id="stock-cancel" class="stock-cancel" type="button">Отмена</button>
-        <button id="stock-save" class="stock-save" type="submit">
-          Сохранить продукт
-        </button>
-      </footer>
-    </form>
-  </dialog>
+            <div class="stock-field">
+                <label for="stock-field-storage_location_id">Место хранения</label>
+                <select id="stock-field-storage_location_id"
+                    name="storage_location_id"
+                    aria-describedby="error-storage_location_id">
+                    <option value="">Выберите место хранения</option>
+                </select>
+                <span id="error-storage_location_id" class="stock-error"></span>
+            </div>
 
-  <dialog id="stock-delete-dialog" class="stock-delete-dialog"
-    aria-labelledby="stock-delete-title" aria-describedby="stock-delete-text">
-    <div class="stock-delete-icon" aria-hidden="true">
-      <span class="stock-delete-bin"></span>
-    </div>
-    <h2 id="stock-delete-title">Удалить продукт?</h2>
-    <p id="stock-delete-text">Вы уверены, что хотите удалить <strong>„<span id="stock-delete-name"></span>“</strong>? Это действие нельзя отменить</p>
-    <p id="stock-delete-error" class="stock-error" role="alert"></p>
-    <footer class="stock-actions">
-      <button id="stock-delete-cancel" class="stock-cancel" type="button" autofocus>Отмена</button>
-      <button id="stock-delete-confirm" class="stock-danger" type="button">Удалить</button>
-    </footer>
-  </dialog>
+            <div class="stock-row">
+                <div class="stock-field">
+                    <label for="stock-field-purchase_date">Дата приобретения</label>
+                    <input id="stock-field-purchase_date"
+                        name="purchase_date" type="date"
+                        aria-describedby="error-purchase_date">
+                    <span id="error-purchase_date" class="stock-error"></span>
+                </div>
 
+                <div class="stock-field">
+                    <label for="stock-field-expiry_date">Срок годности</label>
+                    <input id="stock-field-expiry_date"
+                        name="expiry_date" type="date"
+                        aria-describedby="error-expiry_date">
+                    <span id="error-expiry_date" class="stock-error"></span>
+                </div>
+            </div>
+
+            <div class="stock-field">
+                <label for="stock-field-comment">Комментарий</label>
+                <textarea id="stock-field-comment" name="comment"
+                    rows="2" placeholder="Дополнительная информация о продукте"
+                    aria-describedby="error-comment"></textarea>
+                <span id="error-comment" class="stock-error"></span>
+            </div>
+
+            <p id="stock-form-error" class="stock-error" role="alert"></p>
+
+            <footer class="stock-actions">
+                <button id="stock-cancel" class="stock-cancel"
+                    type="button">Отмена</button>
+                <button id="stock-save" class="stock-save"
+                    type="submit">Сохранить продукт</button>
+            </footer>
+        </form>
+    </dialog>
+    <dialog id="stock-delete-dialog" class="stock-delete-dialog"
+        aria-labelledby="stock-delete-title"
+        aria-describedby="stock-delete-text">
+
+        <div class="stock-delete-icon" aria-hidden="true">
+            <span class="stock-delete-bin"></span>
+        </div>
+
+        <h2 id="stock-delete-title">Удалить продукт?</h2>
+
+        <p id="stock-delete-text">
+            Вы уверены, что хотите удалить
+            <strong>«<span id="stock-delete-name"></span>»</strong>?
+            Это действие нельзя отменить.
+        </p>
+
+        <p id="stock-delete-error" class="stock-error" role="alert"></p>
+
+        <footer class="stock-actions">
+            <button id="stock-delete-cancel" class="stock-cancel"
+                type="button" autofocus>Отмена</button>
+
+            <button id="stock-delete-confirm" class="stock-danger"
+                type="button">Удалить</button>
+        </footer>
+    </dialog>
 </body>
 </html>

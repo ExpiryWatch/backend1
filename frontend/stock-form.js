@@ -174,7 +174,7 @@ export async function editProduct(id, button) {
   if (opening || saving || deleting || panel.open || deleteDialog.open) return;
   opening = true;
   pageError.textContent = '';
-  const label = button.textContent;
+  const label = Array.from(button.childNodes, node => node.cloneNode(true));
   button.disabled = true;
   button.textContent = 'Загрузка…';
 
@@ -194,7 +194,7 @@ export async function editProduct(id, button) {
     pageError.textContent = errorMessage(error);
   } finally {
     button.disabled = false;
-    button.textContent = label;
+    button.replaceChildren(...label);
     opening = false;
   }
 }
